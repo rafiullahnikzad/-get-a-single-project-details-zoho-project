@@ -1,0 +1,48 @@
+//below code is working to get a single project details
+
+portals_url = "https://projectsapi.zoho.com/restapi/portals/";
+
+portals_response = invokeurl
+[
+    url: portals_url
+    type: GET
+    connection: "zoho_projects"
+];
+
+portal_id = "";
+if(portals_response.get("portals") != null && portals_response.get("portals").size() > 0)
+{
+    portal_id = portals_response.get("portals").get(0).get("id");
+    info "Portal ID: " + portal_id;
+}
+
+// Get single project details using project_id argument
+project_detail_url = "https://projectsapi.zoho.com/restapi/portal/" + portal_id + "/projects/" + project_id + "/";
+
+project_detail_response = invokeurl
+[
+    url: project_detail_url
+    type: GET
+    connection: "zoho_projects"
+];
+
+info "=== PROJECT DETAILS ===";
+info project_detail_response;
+
+// Extract project and owner information
+if(project_detail_response.get("projects") != null && project_detail_response.get("projects").size() > 0)
+{
+    project = project_detail_response.get("projects").get(0);
+    
+    info "=== PROJECT INFO ===";
+    info "Project ID: " + project.get("id");
+    info "Project Name: " + project.get("name");
+    
+    info "=== OWNER INFO ===";
+    info "owner_id: " + project.get("owner_id");
+    info "owner_zpuid: " + project.get("owner_zpuid");
+    info "owner_name: " + project.get("owner_name");
+    info "owner_email: " + project.get("owner_email");
+}
+
+return "success";
